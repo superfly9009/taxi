@@ -1,0 +1,10 @@
+# Dependencies are installed by the deployment environment.
+node_modules/
+
+# Generated build output
+dist/
+
+# Local environment files
+.env
+.env.*
+!.env.example

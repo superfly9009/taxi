@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airport Transfers & Private Taxi Services | StayTaxi Slovenia</title>
+  <meta name="description" content="Book fixed-price airport transfers and private taxis in Slovenia with live vehicle availability and verified 5.0-star Google Reviews. Ljubljana Airport (LJU) transfers.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+  <!-- HEADER / NAVBAR -->
+  <header class="header">
+    <div class="header-container">
+      <a href="#" class="brand-logo-wrap" aria-label="StayTaxi Home">
+        <img src="/images/logo.png" alt="StayTaxi Logo" class="header-logo-img">
+      </a>
+
+      <nav class="nav-links-desktop">
+        <a href="#routes">Slovenia Routes</a>
+        <a href="#fleet">Vehicle Availability</a>
+        <a href="#googleReviews">Customer Reviews</a>
+        <a href="#faqs">FAQs</a>
+      </nav>
+
+      <div class="header-right-actions">
+        <div class="currency-picker-wrap">
+          <i class="fa-solid fa-globe" style="color: #64748B;"></i>
+          <select id="currencySelect" class="header-currency-select">
+            <option value="EUR">€ EUR</option>
+            <option value="USD">$ USD</option>
+            <option value="GBP">£ GBP</option>
+          </select>
+        </div>
+
+        <button class="btn-header-whatsapp" id="btnNavWhatsApp">
+          <i class="fa-brands fa-whatsapp"></i> +386 69 613 122
+        </button>
+
+        <button class="mobile-menu-toggle" id="btnMobileMenu" aria-label="Toggle navigation menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#routes" class="mobile-drawer-link">Slovenia Routes</a>
+    <a href="#fleet" class="mobile-drawer-link">Vehicle Availability</a>
+    <a href="#googleReviews" class="mobile-drawer-link">Customer Reviews</a>
+    <a href="#faqs" class="mobile-drawer-link">FAQs</a>
+    <button class="btn-cta-green" id="btnMobileBook" style="width: 100%; margin-top: 1rem; justify-content: center;">
+      <i class="fa-solid fa-taxi"></i> Book a Ride
+    </button>
+  </div>
+
+  <!-- MAIN HERO SECTION -->
+  <section class="hero-reference">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      
+      <div class="special-offer-pill">
+        <i class="fa-solid fa-taxi"></i> Special Offer : 15% Discount on All Bookings
+      </div>
+
+      <h1 class="hero-main-title">
+        Airport Transfers & Private <span class="highlight-green">Taxi</span><br>
+        <span class="highlight-green">Services</span>
+      </h1>
+
+      <p class="hero-bullets">
+        Fixed Prices • Live Vehicle Availability • Flight Monitoring • 24/7 Service
+      </p>
+
+      <div class="hero-cta-group">
+        <button class="btn-cta-green" id="btnHeroBook">
+          <i class="fa-solid fa-taxi"></i> Book a Ride <i class="fa-solid fa-chevron-right" style="font-size: 0.85rem; margin-left: 0.3rem;"></i>
+        </button>
+        <a href="#routes" class="btn-cta-outline">
+          <i class="fa-solid fa-location-dot"></i> View Routes
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- OVERLAPPING DESTINATION CARDS CAROUSEL -->
+  <section class="overlapping-cards-section" id="routes">
+    <div class="cards-carousel-container" id="destinationsCarousel">
+      <!-- Destination cards rendered dynamically -->
+    </div>
+  </section>
+
+  <!-- INSTANT BOOKING ENGINE -->
+  <section class="section booking-section-anchor" id="bookingEngine">
+    <div class="container">
+      <div class="booking-widget-box">
+        <div class="booking-widget-header">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <h2><i class="fa-solid fa-calculator" style="color: var(--neon-green);"></i> Instant Slovenia Transfer Quote</h2>
+              <p>Direct fixed-price transfers to & from Ljubljana Jože Pučnik Airport (LJU).</p>
+            </div>
+            <div class="live-availability-badge">
+              <span class="pulse-dot"></span> <strong>Live Dispatch:</strong> Vehicles Available Near LJU Airport
+            </div>
+          </div>
+        </div>
+
+        <form id="mainBookingForm">
+          <div class="booking-form-grid">
+            <div class="form-field-group">
+              <label><i class="fa-solid fa-location-dot" style="color: #EF4444;"></i> Pick-up Location</label>
+              <select id="pickupSelect" class="form-control-select" required></select>
+            </div>
+
+            <div class="form-field-group">
+              <label><i class="fa-solid fa-location-crosshairs" style="color: var(--neon-green);"></i> Drop-off Location</label>
+              <select id="dropoffSelect" class="form-control-select" required></select>
+            </div>
+
+            <div class="form-field-group">
+              <label><i class="fa-solid fa-car-side" style="color: #3B82F6;"></i> Vehicle Class & Availability</label>
+              <select id="vehicleSelect" class="form-control-select" required></select>
+            </div>
+
+            <div class="form-field-group">
+              <label><i class="fa-regular fa-calendar"></i> Pickup Date</label>
+              <input type="date" id="pickupDate" class="form-control-input" required>
+            </div>
+
+            <div class="form-field-group">
+              <label><i class="fa-regular fa-clock"></i> Pickup Time</label>
+              <input type="time" id="pickupTime" class="form-control-input" value="12:00" required>
+            </div>
+
+            <div class="form-field-group">
+              <label><i class="fa-solid fa-users"></i> Passengers & Luggage</label>
+              <select id="passengersSelect" class="form-control-select">
+                <option value="1">1 Passenger (1-2 Bags)</option>
+                <option value="2" selected>2 Passengers (2-3 Bags)</option>
+                <option value="3">3 Passengers (3 Bags)</option>
+                <option value="4">4 Passengers (4 Bags)</option>
+                <option value="5">5 Passengers (5 Bags)</option>
+                <option value="6">6 Passengers (6 Bags)</option>
+                <option value="7">7 Passengers (7 Bags)</option>
+                <option value="8">8 Passengers (8 Bags)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-calculate-submit">
+            <i class="fa-solid fa-car"></i> Reserve Available Vehicle Now
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- VEHICLE FLEET WITH LIVE AVAILABILITY STATUS BADGES -->
+  <section class="section fleet-section" id="fleet">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="sub-tag">Vehicle Fleet</span>
+        <h2>Live Vehicle Availability in Slovenia</h2>
+        <p>Check real-time vehicle units available near Ljubljana Airport for instant dispatch.</p>
+      </div>
+
+      <div class="fleet-grid" id="fleetContainer">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- EXACT GOOGLE REVIEWS SECTION WITH DIRECT MAPS PLACE REDIRECT LINK -->
+  <section class="section exact-google-reviews-section" id="googleReviews">
+    <div class="container">
+      
+      <!-- Section Header -->
+      <div class="ref-reviews-header">
+        <h2 class="ref-title">What Our Customers Say?</h2>
+        <div class="green-underline"></div>
+        <p class="ref-subtitle">
+          At StayTaxi, we provide reliable, fixed-price transfers with professional drivers and comfortable vehicles. Whether it's an airport transfer, a city ride, or a long-distance trip, our customers trust us for smooth, on-time journeys — every time.
+        </p>
+      </div>
+
+      <!-- Main Reviews Grid Layout -->
+      <div class="ref-reviews-layout">
+        
+        <!-- Left Summary Card -->
+        <div class="ref-summary-card">
+          <div class="google-logo-text">
+            <span style="color: #4285F4;">G</span><span style="color: #EA4335;">o</span><span style="color: #FBBC05;">o</span><span style="color: #4285F4;">g</span><span style="color: #34A853;">l</span><span style="color: #EA4335;">e</span>
+          </div>
+          <h3 class="summary-brand-name">StayTaxi</h3>
+          
+          <div class="summary-score-row">
+            <span class="score-num">5.0</span>
+            <div class="stars-gold">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+
+          <a id="linkReadReviews" href="https://www.google.com/maps/place/StayTaxi/@46.0838496,14.4723823,17z/data=!3m1!4b1!4m6!3m5!1s0x427580926bd87adf:0x449e6c8293c61346!8m2!3d46.0838459!4d14.4749572!16s%2Fg%2F11z7lvztkw?hl=en&entry=ttu&g_ep=EgoyMDI2MDgxOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="read-count-link">Read our 63 Reviews</a>
+
+          <a id="btnWriteReview" href="https://www.google.com/maps/place/StayTaxi/@46.0838496,14.4723823,17z/data=!3m1!4b1!4m6!3m5!1s0x427580926bd87adf:0x449e6c8293c61346!8m2!3d46.0838459!4d14.4749572!16s%2Fg%2F11z7lvztkw?hl=en&entry=ttu&g_ep=EgoyMDI2MDgxOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn-write-review">
+            Write a review
+          </a>
+        </div>
+
+        <!-- Right Side Review Cards Grid -->
+        <div class="ref-cards-grid" id="refGoogleCardsGrid">
+          <!-- Rendered dynamically -->
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQS SECTION -->
+  <section class="section faqs-section" id="faqs">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="sub-tag">Help Center</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Everything you need to know about booking your airport transfer with StayTaxi.</p>
+      </div>
+
+      <div class="faq-list" id="faqAccordion">
+        <div class="faq-card">
+          <button class="faq-header">
+            <span>How do I check live vehicle availability?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-body">
+            Our booking engine displays live vehicle availability badges in real time (e.g. Standard Sedan, Executive Sedan, 8-Seater Minivan, VIP Van). You can choose an available vehicle class directly before confirming your pickup.
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-header">
+            <span>Where can I see verified StayTaxi customer reviews?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-body">
+            StayTaxi has a 5.0 out of 5.0 rating on Google Reviews based on verified passenger reviews. You can inspect reviews directly in our Google Reviews section or on Google Maps.
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button class="faq-header">
+            <span>What happens if my flight to Ljubljana Airport is delayed?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-body">
+            We track all incoming flights via live flight tracking radar. If your flight is delayed, your driver adjusts arrival time automatically with 60 minutes free waiting time.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOATING WHATSAPP PILL BUTTON -->
+  <div class="whatsapp-floating-wrap">
+    <button class="btn-whatsapp-pill" id="btnFloatingWhatsApp">
+      <i class="fa-brands fa-whatsapp"></i> Message Us
+    </button>
+  </div>
+
+  <!-- MULTI-STEP BOOKING MODAL -->
+  <div class="modal-backdrop" id="bookingModal">
+    <div class="modal-dialog">
+      <div class="modal-header-bar">
+        <h3><i class="fa-solid fa-taxi" style="color: var(--neon-green);"></i> StayTaxi Reservation</h3>
+        <button class="btn-modal-close" id="btnCloseModal">&times;</button>
+      </div>
+      <div class="modal-content-body" id="modalBody">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content-grid">
+      <div>
+        <div style="margin-bottom: 1rem;">
+          <img src="/images/logo.png" alt="StayTaxi Logo" style="height: 48px; object-fit: contain;">
+        </div>
+        <p style="color: #94A3B8; font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.2rem;">
+          Premier airport transfer & private taxi service in Slovenia. Fixed prices, 24/7 flight monitoring, and executive chauffeured vehicles.
+        </p>
+        <p style="color: #CBD5E1; font-size: 0.85rem;"><i class="fa-solid fa-location-dot" style="color: var(--neon-green);"></i> Na Korošci 11, 1000 Ljubljana, Slovenia</p>
+        <p style="color: #CBD5E1; font-size: 0.85rem; margin-top: 0.4rem;"><i class="fa-solid fa-phone" style="color: var(--neon-green);"></i> +386 69 613 122</p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-link-list">
+          <li><a href="#routes">Slovenia Routes</a></li>
+          <li><a href="#fleet">Vehicle Availability</a></li>
+          <li><a href="#googleReviews">Customer Reviews</a></li>
+          <li><a href="#faqs">FAQs & Help</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Slovenia Transfers</h4>
+        <ul class="footer-link-list">
+          <li><a href="#">Ljubljana Airport → Ljubljana City</a></li>
+          <li><a href="#">Ljubljana Airport → Lake Bled</a></li>
+          <li><a href="#">Ljubljana Airport → Postojna Cave</a></li>
+          <li><a href="#">Ljubljana Airport → Piran Coast</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Instant Dispatch</h4>
+        <p style="color: #94A3B8; font-size: 0.85rem; margin-bottom: 1rem;">Need an immediate taxi from Ljubljana Airport? Contact dispatch on WhatsApp 24/7.</p>
+        <button class="btn-cta-green" id="btnFooterWhatsApp" style="width: 100%; justify-content: center; font-size: 0.95rem; padding: 0.8rem;">
+          <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <p>&copy; 2026 StayTaxi Slovenia. All rights reserved.</p>
+        <div class="payment-badge-icons">
+          <i class="fa-brands fa-cc-visa"></i>
+          <i class="fa-brands fa-cc-mastercard"></i>
+          <i class="fa-brands fa-apple-pay"></i>
+          <i class="fa-brands fa-google-pay"></i>
+          <i class="fa-solid fa-money-bill-wave"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
