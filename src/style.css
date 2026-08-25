@@ -384,7 +384,7 @@ a {
 
 .booking-form-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
 }
 
@@ -392,6 +392,7 @@ a {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
+  min-width: 0;
 }
 
 .form-field-group label {
@@ -404,6 +405,8 @@ a {
 }
 
 .form-control-select, .form-control-input {
+  width: 100%;
+  min-width: 0;
   padding: 0.85rem 1rem;
   border: 1.5px solid var(--border-light);
   border-radius: 10px;
@@ -901,7 +904,7 @@ a {
     font-size: 2.6rem;
   }
   .booking-form-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .btn-calculate-submit {
     grid-column: span 2;
@@ -985,7 +988,7 @@ a {
     font-size: 0.75rem;
   }
   .booking-form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
   .btn-calculate-submit {
