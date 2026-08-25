@@ -912,6 +912,23 @@ a {
 }
 
 @media (max-width: 768px) {
+  .header-container {
+    padding: 0.55rem 1rem;
+    gap: 0.65rem;
+  }
+  .header-logo-img {
+    height: 42px;
+  }
+  .header-right-actions {
+    gap: 0.65rem;
+    margin-left: auto;
+  }
+  .currency-picker-wrap {
+    padding: 0.35rem 0.55rem;
+  }
+  .btn-header-whatsapp {
+    display: none;
+  }
   .nav-links-desktop {
     display: none;
   }
@@ -919,21 +936,115 @@ a {
     display: block;
   }
   .hero-main-title {
-    font-size: 2.1rem;
+    font-size: clamp(2rem, 9vw, 2.5rem);
+    letter-spacing: -0.5px;
+  }
+  .hero-reference {
+    min-height: 480px;
+    padding: 3.5rem 1rem 5.5rem;
+  }
+  .special-offer-pill {
+    font-size: 0.78rem;
+    padding: 0.45rem 0.8rem;
   }
   .hero-bullets {
     font-size: 0.95rem;
   }
+  .hero-cta-group {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .hero-cta-group .btn-cta-green,
+  .hero-cta-group .btn-cta-outline {
+    justify-content: center;
+    width: 100%;
+  }
   .overlapping-cards-section {
     margin-top: -40px;
+    padding: 0 1rem;
+  }
+  .cards-carousel-container {
+    grid-template-columns: 1fr;
+  }
+  .section {
+    padding: 3rem 1rem;
+  }
+  .booking-widget-box {
+    padding: 1.25rem;
+  }
+  .booking-widget-header h2,
+  .section-title-wrap h2,
+  .ref-title {
+    font-size: 1.7rem;
+  }
+  .live-availability-badge {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.75rem;
   }
   .booking-form-grid {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
   .btn-calculate-submit {
     grid-column: span 1;
   }
   .footer-content-grid {
     grid-template-columns: 1fr;
+  }
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal-dialog {
+    max-height: 92vh;
+    border-radius: 20px 20px 0 0;
+  }
+  .modal-header-bar,
+  .modal-content-body {
+    padding: 1.1rem;
+  }
+  .modal-booking-summary {
+    align-items: flex-start !important;
+    gap: 0.65rem;
+    flex-direction: column;
+  }
+  .vehicle-card-choice {
+    align-items: flex-start !important;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .vehicle-choice-details {
+    align-items: flex-start !important;
+  }
+  .vehicle-choice-price {
+    text-align: left !important;
+    padding-left: 0.2rem;
+  }
+  .passenger-form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+  .passenger-form-full,
+  .passenger-form-actions {
+    grid-column: span 1 !important;
+  }
+  .passenger-form-actions {
+    flex-direction: column-reverse;
+  }
+  .passenger-form-actions .btn-cta-outline,
+  .passenger-form-actions .btn-calculate-submit {
+    justify-content: center;
+    width: 100%;
+  }
+  .whatsapp-floating-wrap {
+    right: 1rem;
+    bottom: 1rem;
+  }
+  .btn-whatsapp-pill {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
   }
 }

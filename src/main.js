@@ -305,7 +305,7 @@ function openModalStep1VehicleConfirm() {
   const modalBackdrop = document.getElementById('bookingModal');
 
   modalBody.innerHTML = `
-    <div style="background: #F8FAFC; border: 1px solid var(--border-light); border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+    <div class="modal-booking-summary" style="background: #F8FAFC; border: 1px solid var(--border-light); border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
       <div>
         <h4 style="color: var(--text-dark); font-size: 1.05rem;">${bookingState.pickup} <i class="fa-solid fa-arrow-right" style="color: var(--neon-green);"></i> ${bookingState.dropoff}</h4>
         <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">
@@ -325,7 +325,7 @@ function openModalStep1VehicleConfirm() {
         const isSelected = bookingState.selectedVehicle.id === v.id;
         return `
           <div class="vehicle-card-choice" data-v-id="${v.id}" data-v-price="${vehiclePrice}" style="border: 2px solid ${isSelected ? 'var(--neon-green)' : 'var(--border-light)'}; border-radius: 12px; padding: 1rem; display: flex; align-items: center; justify-content: space-between; cursor: pointer; background: ${isSelected ? 'rgba(16, 185, 129, 0.04)' : 'white'};">
-            <div style="display: flex; align-items: center; gap: 1rem;">
+            <div class="vehicle-choice-details" style="display: flex; align-items: center; gap: 1rem;">
               <img src="${v.image}" style="width: 90px; height: 55px; object-fit: contain;" alt="${v.name}">
               <div>
                 <div style="display: flex; align-items: center; gap: 0.5rem;">
@@ -340,7 +340,7 @@ function openModalStep1VehicleConfirm() {
                 </div>
               </div>
             </div>
-            <div style="text-align: right;">
+            <div class="vehicle-choice-price" style="text-align: right;">
               <div style="font-size: 1.4rem; font-weight: 800; color: var(--neon-green-hover);">${formatPrice(vehiclePrice)}</div>
               <span style="font-size: 0.75rem; color: var(--text-muted);">Fixed Total Rate</span>
             </div>
@@ -381,7 +381,7 @@ function openModalStep2Passenger() {
   const modalBody = document.getElementById('modalBody');
 
   modalBody.innerHTML = `
-    <div style="background: #F8FAFC; border: 1px solid var(--border-light); border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+    <div class="modal-booking-summary" style="background: #F8FAFC; border: 1px solid var(--border-light); border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
       <div>
         <h4 style="color: var(--text-dark); font-size: 1rem;">Vehicle: ${bookingState.selectedVehicle.name}</h4>
         <p style="font-size: 0.85rem; color: var(--text-muted);">Total Fixed Rate: <strong style="color: var(--neon-green-hover); font-size: 1.1rem;">${formatPrice(bookingState.finalPriceEUR)}</strong></p>
@@ -392,8 +392,8 @@ function openModalStep2Passenger() {
     <h4 style="margin-bottom: 1rem; color: var(--text-dark);">Passenger & Contact Information</h4>
 
     <form id="passengerForm">
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;">
-        <div style="grid-column: span 2;" class="form-field-group">
+      <div class="passenger-form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;">
+        <div class="form-field-group passenger-form-full" style="grid-column: span 2;">
           <label><i class="fa-solid fa-user"></i> Full Name *</label>
           <input type="text" id="pName" class="form-control-input" placeholder="e.g. Alex Turner" required>
         </div>
@@ -408,12 +408,12 @@ function openModalStep2Passenger() {
           <input type="tel" id="pPhone" class="form-control-input" placeholder="+386 69 613 122" required>
         </div>
 
-        <div style="grid-column: span 2;" class="form-field-group">
+        <div class="form-field-group passenger-form-full" style="grid-column: span 2;">
           <label><i class="fa-solid fa-plane"></i> Flight Number (Optional - Free Flight Monitoring)</label>
           <input type="text" id="pFlight" class="form-control-input" placeholder="e.g. JU612 or LH1418">
         </div>
 
-        <div style="grid-column: span 2; display: flex; gap: 1rem; margin-top: 1rem;">
+        <div class="passenger-form-actions" style="grid-column: span 2; display: flex; gap: 1rem; margin-top: 1rem;">
           <button type="button" class="btn-cta-outline" id="btnBackToStep1" style="background: #94A3B8; border: none; padding: 0.8rem 1.5rem; font-size: 0.95rem;">
             <i class="fa-solid fa-arrow-left"></i> Back
           </button>
